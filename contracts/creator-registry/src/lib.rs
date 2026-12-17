@@ -1112,6 +1112,7 @@ mod tests {
         assert!(prop_after.executed);
 
         // The new donation contract is now the only authorized recorder.
+        assert_eq!(reg_events_by_topic(&env, "donation_chg"), 1);
         client.record_donation(&new_donation, &Address::generate(&env), &10);
     }
 
@@ -1125,6 +1126,7 @@ mod tests {
             AdminAction::Pause,
             AdminAction::Unpause,
             AdminAction::SetExecutor(Address::generate(&env)),
+            AdminAction::SetRegistry(Address::generate(&env)),
         ] {
             assert_eq!(
                 client.try_propose_admin_action(&admin, &action),
