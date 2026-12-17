@@ -34,8 +34,7 @@ jobs:
           tool: lychee
       - name: Check documentation links
         run: |
-          find README.md CONTRIBUTING.md TESTING.md docs -type f -name '*.md' -print0 \\
-            | xargs -0 lychee --offline --no-progress
+          find README.md CONTRIBUTING.md TESTING.md docs -type f -name '*.md' -print0 | xargs -0 lychee --offline --no-progress
 
   contracts:
     name: Contracts (Rust/Soroban)
