@@ -436,3 +436,28 @@ case "sub_failed": {
 
 ### 3.6. Real-Time Dashboard Updates (SSE)
 All processed events are published onto `eventBus` and broadcast via Server-Sent Events at `GET /api/events` to any open creator dashboards or activity monitors.
+
+
+### 2.14. `RegistryChangedEvent`
+Emitted by the `donation` contract when its configured creator-registry address changes through `SetRegistry` (or a legacy stored `SetDonationContract` proposal).
+
+- **Topic Schema**: `["registry_chg", new_registry: Address]`
+- **Value Schema**:
+  ```rust
+  pub struct RegistryChangedEvent {
+      pub old_registry: Option<Address>,
+      pub new_registry: Address, // [topic]
+  }
+  ```
+
+### 2.15. `DonationContractChangedEvent`
+Emitted by `creator-registry` when the authorized donation-contract address changes through `SetDonationContract`.
+
+- **Topic Schema**: `["donation_chg", new_donation_contract: Address]`
+- **Value Schema**:
+  ```rust
+  pub struct DonationContractChangedEvent {
+      pub old_donation_contract: Option<Address>,
+      pub new_donation_contract: Address, // [topic]
+  }
+  ```

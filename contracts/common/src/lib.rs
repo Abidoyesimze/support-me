@@ -193,6 +193,9 @@ pub fn validate_admin_set(admins: &Vec<Address>, threshold: u32) {
 pub enum AdminAction {
     SetExecutor(Address),
     SetDonationContract(Address),
+    /// Repoints the donation contract to a new creator registry.
+    /// Appended to preserve existing AdminAction variant discriminants.
+    SetRegistry(Address),
     AddAdmin(Address),
     RemoveAdmin(Address),
     SetThreshold(u32),
