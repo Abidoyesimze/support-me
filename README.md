@@ -642,13 +642,15 @@ npm run test:e2e
 
 ## CI/CD
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs independent jobs on every push and pull request to `main`, tied together by a single required `test-all` status check:
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs independent jobs on every push to `main` and every pull request (the `pull_request` trigger has no branch filter), tied together by a single required `test-all` status check:
 
 - **Check .env.example drift**: Verifies `frontend/.env.example` and `backend/.env.example` reference
   the same shared contract IDs.
-- **Contracts**: `cargo fmt --all -- --check`, `cargo test --workspace` for all three crates,
-  `cargo clippy --workspace --all-targets -- -D warnings`, then a release build to
-  `wasm32v1-none` to confirm both contracts still compile to WASM.
+- **Check docs index**: Verifies that every Markdown file under `docs/` is linked from `docs/README.md`.
+- **Contracts**: installs Rust 1.92.0 from `rust-toolchain.toml`, runs `cargo fmt --all -- --check`,
+  `cargo test --workspace --locked`, `cargo clippy --workspace --all-targets --locked -- -D warnings`,
+  builds with `stellar contract build --optimize --locked`, enforces a 65,536-byte limit on each
+  WASM file, then runs `cargo +stable audit`.
 - **Backend**: `npm run lint` (ESLint, flat config), `npm run build` (Prisma client generation + `tsc`),
   applies migrations against a real Postgres service container, checks for migration/schema drift,
   seeds demo data twice to smoke-test seed idempotency, then runs `npm test` (mocked-Prisma Jest
@@ -660,10 +662,13 @@ npm run test:e2e
 - **Dependency Review**: On pull requests, GitHub's Dependency Review Action fails the check if the
   dependency changes in that PR introduce a new high-severity (or above) vulnerability; it does not
   re-flag vulnerabilities that already exist in `main`'s dependency tree.
-- **Type Drift**: Verifies that changes to shared contract types (`contracts/common/src/lib.rs`) are accompanied by frontend TypeScript updates.
+- **Type Drift**: Runs `scripts/check-contract-event-drift.js` to verify that contract event structs
+  match `docs/architecture/contract-events.md`.
 - **All tests passed**: A single job depending on all the above to provide a unified 'all green' status for branch protection.
   The backend job does use a live Postgres service container (for migrations and integration tests),
   but no job requires real secrets — all credentials are the service container's local defaults.
+
+See [`TESTING.md`](TESTING.md) for the local commands that mirror each job.
 
 [`.github/dependabot.yml`](.github/dependabot.yml) opens weekly update pull requests for npm in
 `frontend/` and `backend/`, the root Cargo workspace, and the GitHub Actions workflows themselves;
