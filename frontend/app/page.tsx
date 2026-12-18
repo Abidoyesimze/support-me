@@ -8,6 +8,7 @@ import { TipJar } from '@/components/TipJar';
 import { WalletMenu } from '@/components/WalletMenu';
 import { WalletConnectError, type WalletConnectErrorData } from '@/components/WalletConnectError';
 import { categorizeWalletError } from '@/lib/walletErrors';
+import { API_URL } from '@/lib/api';
 import { HugeiconsIcon } from '@hugeicons/react';
 import type { IconSvgElement } from '@hugeicons/react';
 import {
@@ -109,8 +110,7 @@ export default function Home() {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
-        const res = await fetch(`${apiUrl}/api/activity/overview`);
+        const res = await fetch(`${API_URL}/api/activity/overview`);
         if (res.ok) {
           const data = await res.json();
           const totalCreators = data.totalCreators || data.users?.length || 35;
