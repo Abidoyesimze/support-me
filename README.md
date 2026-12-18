@@ -142,64 +142,38 @@ only reachable through the `donation` contract's cross-contract calls.
 
 ## Project Structure
 
+See [`docs/README.md`](docs/README.md) for the full documentation index and
+[`docs/architecture.md`](docs/architecture.md) for the component/data-flow
+overview.
+
 ```
 .
-├── .github/
-│   └── workflows/
-│       └── ci.yml              # CI: contracts (cargo), backend (jest), frontend (vitest)
-├── contracts/                   # Soroban smart contracts (Rust)
-│   ├── donation/                # Settles donations, records on-chain, cross-calls the registry
-│   ├── creator-registry/        # Owns creator profile state and lifetime totals
-│   └── common/                  # Shared types between contracts
-├── backend/                    # Express API and Prisma schema
-│   ├── prisma/
-│   │   └── schema.prisma       # Database models
-│   ├── src/
-│   │   ├── routes/
-│   │   │   ├── auth.ts         # Authentication endpoints
-│   │   │   ├── creators.ts     # Creator profile endpoints
-│   │   │   ├── donations.ts    # Donation tracking endpoints
-│   │   │   └── events.ts       # SSE stream of on-chain donation events
-│   │   ├── services/
-│   │   │   ├── sorobanEventListener.ts  # Polls Soroban RPC for donation events
-│   │   │   └── eventBus.ts     # In-process pub/sub bridging listener → SSE route
-│   │   ├── middleware/
-│   │   │   ├── auth.ts         # JWT authentication middleware
-│   │   │   ├── validate.ts     # Zod request validation
-│   │   │   └── errorHandler.ts # Centralized error handling
-│   │   ├── schemas/             # Zod request schemas
-│   │   ├── errors/              # Typed application error classes
-│   │   ├── __tests__/           # Jest + Supertest test suite
-│   │   ├── app.ts              # Express app setup
-│   │   ├── server.ts           # Server entry point
-│   │   └── prisma.ts           # Prisma client
-│   └── package.json
-├── frontend/                   # Next.js application
-│   ├── app/
-│   │   ├── auth/               # Authentication pages
-│   │   │   └── username/       # Username creation after first wallet sign-in
-│   │   ├── dashboard/          # Creator dashboard (SSE-updated, with tests)
-│   │   ├── settings/           # Profile and wallet settings
-│   │   ├── [username]/         # Dynamic creator profile pages (SSE-updated)
-│   │   ├── donate/             # Redirect page
-│   │   ├── error.tsx           # Root error boundary
-│   │   ├── layout.tsx          # Root layout with AuthProvider
-│   │   ├── page.jsx            # Landing page
-│   │   └── globals.css
-│   ├── components/             # Reusable React components (incl. Skeleton, tested)
-│   ├── context/
-│   │   └── AuthContext.tsx     # Global auth state (tested)
-│   ├── lib/
-│   │   ├── wallet.js           # Multi-wallet connection (Stellar Wallets Kit)
-│   │   └── contract.js         # Soroban donation contract calls
-│   ├── vitest.config.ts        # Vitest + React Testing Library setup
-│   └── package.json
-├── docs/                       # Project documentation (index: docs/README.md)
-├── PRD(v2).md                  # Product requirements
-├── CONTRIBUTING.md             # Contribution guide
+├── .github/                         # GitHub configuration
+│   ├── ISSUE_TEMPLATE/              # Bug, feature, security, and config for the chooser
+│   ├── workflows/                   # CI (ci.yml) and testnet-integration (testnet-integration.yml)
+│   └── dependabot.yml               # Weekly dependency updates
+├── anchor/                          # Self-hosted SEP-24 test anchor for fiat cash-out (docker-compose)
+├── backend/                         # Express API, Prisma schema, services, and tests
+├── contracts/                       # Soroban smart contracts (Cargo workspace)
+│   ├── donation/                    # Recurring donations and settlement
+│   ├── creator-registry/            # Creator profile state and lifetime totals
+│   └── common/                      # Shared contract types
+├── deployments/                     # Deploy metadata (testnet addresses, etc.)
+├── docs/                            # Architecture, API, security, design, and runbooks
+├── frontend/                        # Next.js application
+│   ├── app/                         # Public pages (dashboard, discover, leaderboard, admin, etc.)
+│   ├── components/                  # Shared React components
+│   ├── context/                     # Auth, theme, creator contexts
+│   ├── lib/                         # Wallet/contract helpers
+│   └── messages/                    # i18n translation files
+├── scripts/                         # Repo checks (env drift, i18n, contract drift) and deploys
+├── testnet-integration/             # End-to-end testnet integration runner
+├── CONTRIBUTING.md                  # Contribution guide
+├── PRD(v2).md                       # Product requirements
+├── SECURITY.md                      # Security policy and reporting
+├── TESTING.md                       # Local and CI test commands
 └── README.md
 ```
-
 ## User Flows
 
 ### Creator Flow
