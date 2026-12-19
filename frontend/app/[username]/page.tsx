@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: ParamsPromise }): P
 
   if (!creator) {
     return {
-      title: status === 'not-found' ? 'Creator not found — SupportMe' : 'Creator profile — SupportMe',
+      title: status === 'not-found' ? 'Creator not found' : 'Creator profile',
       robots: {
         index: false,
         follow: false,
