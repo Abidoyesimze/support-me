@@ -280,6 +280,13 @@ model GoalPeriod {
   @@index([goalId, end])
 }
 
+// Lifecycle status for a goal (#673):
+//   - ACTIVE: collects matching donations; recurring ACTIVE goals reset at `currentPeriodEnd`.
+//   - COMPLETED: set automatically when a non-recurring goal reaches `targetAmount`,
+//     or set manually by the creator via PUT /api/goals/:id.
+//   - EXPIRED: manual closed/archived state set by the creator via PUT /api/goals/:id
+//     (goals have no automatic expiry timestamp). Neither COMPLETED nor EXPIRED
+//     recurring goals are reactivated by the reset scheduler.
 enum GoalStatus {
   ACTIVE
   COMPLETED
