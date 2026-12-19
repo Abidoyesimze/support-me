@@ -5,6 +5,7 @@ import Image from 'next/image';
 import * as StellarSdk from '@stellar/stellar-sdk';
 import { NextIntlClientProvider, useTranslations } from 'next-intl';
 import { notify } from '@/lib/notify';
+import { SITE_URL } from '@/lib/site';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { PartyIcon, TwitterIcon, LinkIcon } from '@hugeicons/core-free-icons';
 import { connectWallet, addTrustline, isWalletOnTestnet } from '@/lib/wallet';
@@ -715,7 +716,6 @@ function CreatorProfileView({ username, locale, onLocaleChange }: CreatorProfile
   const socialEntries = Object.entries(socialLinks).filter(([, url]) => isHttpUrl(url));
 
   const displayName = creator.displayName || creator.username;
-  const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://support-mee.vercel.app';
   const profileUrl = `${SITE_URL}/${creator.username}`;
 
   const handleCopyLink = async () => {
