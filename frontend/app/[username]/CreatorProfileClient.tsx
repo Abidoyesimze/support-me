@@ -35,7 +35,7 @@ import { Skeleton } from '@/components/Skeleton';
 import { TipJarLoader } from '@/components/TipJarLoader';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { getMessages, useDocumentLang, useLocalePreference, type Locale } from '@/lib/i18n';
-import { THEME_LAYOUTS, themeStyle, type ProfileTheme } from '@/lib/theme';
+import { THEME_LAYOUTS, normalizeTheme, themeStyle, type ProfileTheme } from '@/lib/theme';
 
 
 
@@ -746,12 +746,14 @@ function CreatorProfileView({ username, locale, onLocaleChange }: CreatorProfile
     link.click();
   };
 
-  const layout = THEME_LAYOUTS[creator.theme?.layout ?? 'default'];
+  // The API is not trusted to send only values this client knows (#711).
+  const theme = normalizeTheme(creator.theme);
+  const layout = THEME_LAYOUTS[theme?.layout ?? 'default'];
 
   return (
     <div
       className={`min-h-screen bg-background px-4 ${layout.page}`}
-      style={creator.theme ? themeStyle(creator.theme) : undefined}
+      style={theme ? themeStyle(theme) : undefined}
     >
       <main id="main-content" className={`max-w-md mx-auto ${layout.column}`}>
         {/* Creator header */}
