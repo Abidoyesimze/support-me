@@ -194,8 +194,8 @@ overview.
 │   ├── context/
 │   │   └── AuthContext.tsx     # Global auth state (tested)
 │   ├── lib/
-│   │   ├── wallet.js           # Multi-wallet connection (Stellar Wallets Kit)
-│   │   └── contract.js         # Soroban donation contract calls
+│   │   ├── wallet.ts           # Multi-wallet connection (Stellar Wallets Kit)
+│   │   └── contract.ts         # Soroban donation contract calls
 │   ├── vitest.config.ts        # Vitest + React Testing Library setup
 │   └── package.json
 ├── docs/                       # Project documentation (index: docs/README.md)
