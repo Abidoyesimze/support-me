@@ -497,7 +497,7 @@ DONATION_CONTRACT_ID=CAO2UABEB4A3EYFTWCMOSTFAUZ5FBSFRESQGWQHOLASZ3RHDCQHQG2LP
 # Optional: enables the SubscriptionExecutor that auto-charges due recurring
 # donations. Without this set, the backend logs a warning and skips
 # charging — subscriptions can still be created/cancelled, they just won't
-# auto-charge. See the [Recurring Donations](#recurring-donations) feature above for setup steps.
+# auto-charge. See the Recurring Donations feature under Subscriptions above for setup steps.
 # EXECUTOR_SECRET_KEY=S...
 # SUBSCRIPTION_EXECUTOR_POLL_INTERVAL_MS=60000
 
